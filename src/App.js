@@ -4,14 +4,17 @@ import './App.css';
 import './styles.css';
 import TicketForm from "./components/TicketForm";
 import ticketReducer from "./reducers/ticketReducer";
+import TicketList from "./components/TicketList";
 
 function App() {
-    const [ state, dispatch ] = useReducer(ticketReducer, { tickets: [] });
+    const initialState = { tickets: [] };
+    const [ state, dispatch ] = useReducer(ticketReducer, initialState);
 
     return (
         <div className="App">
             <div className="container">
                 <TicketForm dispatch={dispatch}/>
+                <TicketList tickets={state.tickets}/>
             </div>
         </div>
     );
