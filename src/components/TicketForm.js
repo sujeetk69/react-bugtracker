@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import * as TicketActionTypes from "../TicketActionTypes";
 
-export default function TicketForm() {
+export default function TicketForm({ dispatch }) {
     const [ title, setTitle ] = useState('');
     const [ description, setDescription ] = useState('');
     const [ priority, setPriority ] = useState('1');
@@ -21,6 +22,10 @@ export default function TicketForm() {
             priority: priority
         };
         console.log(ticketData);
+        dispatch({
+            type: TicketActionTypes.CREATE_TICKET,
+            payload: ticketData
+        });
 
         clearForm();
     }
