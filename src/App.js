@@ -14,7 +14,9 @@ function App() {
         <div className="App">
             <div className="container">
                 <TicketForm dispatch={dispatch}/>
-                <TicketList tickets={state.tickets}/>
+
+                {state.tickets.length && (<h2>All Tickets</h2>)}
+                <TicketList tickets={state.tickets} dispatch={dispatch}/>
             </div>
         </div>
     );
