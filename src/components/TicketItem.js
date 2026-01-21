@@ -15,10 +15,12 @@ function TicketItem({ ticket, dispatch }) {
             <h3>{ticket.title}</h3>
             <p>{ticket.description}</p>
 
-            <button className={`button`} onClick={() => dispatch({ type: TicketActionTypes.UPDATE_TICKET, payload: { id: ticket.id, title: "Sujeet", description: "Kumar" } })}>Update Ticket
-                Edit
+            <button className={`button`}
+                    onClick={() => dispatch({ type: TicketActionTypes.SET_EDITING_TICKET, payload: ticket })}>
+                Update
             </button>
-            <button className={`button`} onClick={() => dispatch({ type: TicketActionTypes.DELETE_TICKET, payload: { id: ticket.id } })}>
+            <button className={`button`}
+                    onClick={() => dispatch({ type: TicketActionTypes.DELETE_TICKET, payload: { id: ticket.id } })}>
                 Delete
             </button>
         </div>

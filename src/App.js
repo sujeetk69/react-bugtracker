@@ -7,13 +7,13 @@ import ticketReducer from "./reducers/ticketReducer";
 import TicketList from "./components/TicketList";
 
 function App() {
-    const initialState = { tickets: [] };
+    const initialState = { tickets: [], editingTicket: null };
     const [ state, dispatch ] = useReducer(ticketReducer, initialState);
 
     return (
         <div className="App">
             <div className="container">
-                <TicketForm dispatch={dispatch}/>
+                <TicketForm dispatch={dispatch} editingTicket={state.editingTicket}/>
 
                 {state.tickets.length && (<h2>All Tickets</h2>)}
                 <TicketList tickets={state.tickets} dispatch={dispatch}/>

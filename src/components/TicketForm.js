@@ -1,10 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import * as TicketActionTypes from "../TicketActionTypes";
 
-export default function TicketForm({ dispatch }) {
+export default function TicketForm({ dispatch, editingTicket }) {
     const [ title, setTitle ] = useState('');
     const [ description, setDescription ] = useState('');
     const [ priority, setPriority ] = useState('1');
+
+    console.log('editingTicket', editingTicket);
+    useEffect(() => {
+        if (editingTicket) {
+            setTitle(editingTicket.title);
+            setDescription(editingTicket.description);
+            setPriority(editingTicket.priority);
+        } else {
+            clearForm();
+        }
+
+    }, [ editingTicket ]);
+
 
     function clearForm() {
         setTitle('');
@@ -16,18 +29,24 @@ export default function TicketForm({ dispatch }) {
         e.preventDefault();
 
         const ticketData = {
-            id: crypto.randomUUID(),
+            id: editingTicket ? editingTicket.id : crypto.randomUUID(),
             title: title,
             description: description,
             priority: priority
         };
-        console.log(ticketData);
+        // console.log(ticketData);
         dispatch({
-            type: TicketActionTypes.CREATE_TICKET,
+            type: editingTicket ? TicketActionTypes.UPDATE_TICKET : TicketActionTypes.CREATE_TICKET,
             payload: ticketData
         });
 
         clearForm();
+        if (editingTicket) {
+            dispatch({
+                type: TicketActionTypes.CLEAR_EDITING_TICKET,
+                payload: null
+            });
+        }
     }
 
     const priorityLabels = {
@@ -42,12 +61,20 @@ export default function TicketForm({ dispatch }) {
             <form onSubmit={handleSubmit}>
                 <div>
                     <label>Title</label>
-                    <input type="text" className="form-input" value={title} onChange={e => setTitle(e.target.value)}/>
+                    <input
+                        type="text"
+                        className="form-input"
+                        value={title}
+                        onChange={e => setTitle(e.target.value)}
+                    />
                 </div>
                 <div>
                     <label>Description</label>
-                    <textarea type="text" className="form-input" value={description}
-                              onChange={e => setDescription(e.target.value)}/>
+                    <textarea
+                        type="text"
+                        className="form-input"
+                        value={description}
+                        onChange={e => setDescription(e.target.value)}/>
                 </div>
                 <fieldset className="priority-fieldset">
                     <legend>Priority</legend>
