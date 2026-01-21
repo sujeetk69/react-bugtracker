@@ -49,6 +49,15 @@ export default function TicketForm({ dispatch, editingTicket }) {
         }
     }
 
+    function handleCancelEdit(e) {
+        e.preventDefault();
+        dispatch({
+            type: TicketActionTypes.CLEAR_EDITING_TICKET,
+            payload: null
+        });
+        clearForm();
+    }
+
     const priorityLabels = {
         1: 'Low',
         2: 'Medium',
@@ -90,6 +99,9 @@ export default function TicketForm({ dispatch, editingTicket }) {
                         ))
                     }
                 </fieldset>
+                {
+                    editingTicket && (<button className="button" onClick={handleCancelEdit}>Cancel Edit</button>)
+                }
                 <button type="submit" className="button">Submit</button>
             </form>
         </div>
