@@ -12,11 +12,13 @@ export default function ticketReducer(state, action) {
             return {
                 ...state,
                 tickets: state.tickets.map(ticket => ticket.id === action.payload.id ? action.payload : ticket),
+                editingTicket: null
             }
         case TicketActionTypes.DELETE_TICKET:
             return {
                 ...state,
                 tickets: state.tickets.filter(ticket => ticket.id !== action.payload.id),
+                editingTicket: state.editingTicket && state.editingTicket.id === action.payload.id ? null: state.editingTicket
             }
         case TicketActionTypes.SET_EDITING_TICKET:
             return {

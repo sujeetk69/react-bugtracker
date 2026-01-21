@@ -41,12 +41,6 @@ export default function TicketForm({ dispatch, editingTicket }) {
         });
 
         clearForm();
-        if (editingTicket) {
-            dispatch({
-                type: TicketActionTypes.CLEAR_EDITING_TICKET,
-                payload: null
-            });
-        }
     }
 
     function handleCancelEdit(e) {
