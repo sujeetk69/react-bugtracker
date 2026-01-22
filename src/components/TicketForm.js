@@ -1,10 +1,13 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import * as TicketActionTypes from "../TicketActionTypes";
+import UserInfoContext from "../context/UserInfoContext";
 
 export default function TicketForm({ dispatch, editingTicket }) {
     const [ title, setTitle ] = useState('');
     const [ description, setDescription ] = useState('');
     const [ priority, setPriority ] = useState('1');
+
+    const { userInfo } = useContext(UserInfoContext);
 
     console.log('editingTicket', editingTicket);
     useEffect(() => {
@@ -32,7 +35,9 @@ export default function TicketForm({ dispatch, editingTicket }) {
             id: editingTicket ? editingTicket.id : crypto.randomUUID(),
             title: title,
             description: description,
-            priority: priority
+            priority: priority,
+            createdAt: new Date(),
+            createdBy: `${userInfo.firstName} ${userInfo.lastName}`
         };
         // console.log(ticketData);
         dispatch({
@@ -60,7 +65,6 @@ export default function TicketForm({ dispatch, editingTicket }) {
 
     return (
         <div className="TicketForm">
-            <h3>Create A Bug</h3>
             <form onSubmit={handleSubmit}>
                 <div>
                     <label>Title</label>

@@ -1,0 +1,89 @@
+
+/* Header Container */
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: #9a8888;
+    color: #f8f3f3;
+    border-bottom: 1px solid #e5e5e5;
+    height: 60px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Left: Logo + App Name */
+.left-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    height: 36px;
+    width: auto;
+}
+
+.app-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Right: User Info */
+.right-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-name {
+    font-size: 16px;
+    color: #444;
+}
+
+.avatar {
+    height: 36px;
+    width: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 1px solid #ccc;
+}
+
+/* Optional: Hover effect */
+.avatar:hover {
+    border-color: #888;
+}
+
+/* Responsive tweak */
+@media (max-width: 600px) {
+    .app-name {
+        font-size: 16px;
+    }
+
+    .user-name {
+        display: none; /* Hide username on small screens */
+    }
+}
+
+
+.user-icon {
+    width: 18px;
+    height: 18px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    display: inline-block;
+
+    /* Simple user icon as inline SVG (gray) */
+    background-image: url("data:image/svg+xml;utf8,\
+  <svg fill='gray' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>\
+  <circle cx='12' cy='7' r='5'/>\
+  <path d='M12 14c-5 0-9 3-9 6v2h18v-2c0-3-4-6-9-6z'/>\
+  </svg>");
+}
+
